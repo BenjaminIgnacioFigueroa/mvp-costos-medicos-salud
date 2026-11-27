@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aseguradora Salud</title>
+
+  <!-- Fuente Inter para legibilidad ejecutiva -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col bg-gradient-to-br from-[#385966] via-[#456470] to-[#526e78] text-slate-800 selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- ====================================================================== -->
+  <!-- BARRA SUPERIOR FIJA (ESTÉTICA FIEL AL TABLERO DEL PROYECTO)            -->
+  <!-- ====================================================================== -->
+  <header class="sticky top-0 z-30 w-full bg-gradient-to-r from-[#0f3d47] to-[#164e5b] text-white shadow-md border-b border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 flex items-center gap-1.5">
+      <!-- Título izquierdo -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.8)]" title="Corte activo Semana 14"></span>
+        <h1 class="text-base sm:text-lg font-bold tracking-[-0.01em] text-white truncate" title="Aseguradora Salud">
+           Aseguradora Salud
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- SUB-BARRA DE CONTROL, FILTROS Y ACCIONES (OCULTABLE EN MODO CAPTURA)   -->
+  <!-- ====================================================================== -->
+  <section id="controlSubbar" class="w-full bg-[#133b44]/85 backdrop-blur-md border-b border-white/15 text-white transition-all duration-200">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2.5">
+      <!-- Fila 1: Indicador de progreso + Buscador + Acciones -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <!-- Indicador compacto de avance -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white/95 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Avance: <strong class="text-white">58,3% (S14/24)</strong>
+            <span class="text-white/40">·</span>
+            <span>4/6 Fases CRISP-DM</span>
+            <span class="text-white/40">·</span>
+            <span class="text-teal-200 font-semibold">Hito M4</span>
+          </span>
+          <a href="https://github.com/BenjaminIgnacioFigueroa/mvp-costos-medicos-salud" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-teal-100 transition text-xs font-medium">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+            Repo GitHub
+          </a>
+        </div>
+
+        <!-- Buscador y botones de acción -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 sm:flex-none sm:w-56">
+            <svg class="w-4 h-4 text-white/60 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar tarjeta, WBS o rol…"
+              class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 focus:bg-white/20 border border-white/20 text-base sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-teal-300/60 transition"
+            />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-xs font-bold px-1" title="Limpiar búsqueda">&times;</button>
+          </div>
+
+          <button id="openNewCardBtn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-semibold text-xs shadow-sm transition">
+            <span>+ Nueva tarjeta</span>
+          </button>
+
+          <button id="captureModeBtn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-white font-medium text-xs transition"
+                  title="Ocultar barra de filtros para presentación o captura 16:9 (Esc para salir)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Modo Captura</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Filtros rápidos por etiqueta/fase -->
+      <div id="filterBar" class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <!-- Se renderiza dinámicamente desde JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TABLERO PRINCIPAL (GRID RESPONSIVO DE 4 COLUMNAS EQUITATIVAS)          -->
+  <!-- ====================================================================== -->
+  <main class="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-5 py-3.5">
+    <div id="boardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
+      <!-- Columnas generadas dinámicamente -->
+    </div>
+  </main>
+
+  <!-- Botón flotante discreto para salir del Modo Captura (solo visible en Modo Captura al acercar el cursor o tocar) -->
+  <button id="exitCaptureFloatingBtn" type="button"
+          class="hidden fixed bottom-3 right-3 z-40 items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0f3d47]/90 hover:bg-[#0f3d47] text-white text-xs font-medium shadow-lg border border-white/25 opacity-25 hover:opacity-100 focus:opacity-100 transition-opacity duration-200">
+    <span>Salir Modo Captura (Esc)</span>
+  </button>
+
+  <!-- Toast de notificaciones sutiles (reemplaza alert()) -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL DE DETALLE / EDICIÓN DE TARJETA ESTILO TRELLO                    -->
+  <!-- ====================================================================== -->
+  <div id="cardModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalCardHeading">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <!-- Encabezado Modal -->
+      <div class="bg-gradient-to-r from-[#0f3d47] to-[#164e5b] text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-5 h-5 text-teal-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <h2 id="modalCardHeading" class="text-sm font-semibold tracking-wider uppercase text-teal-100 truncate">Detalle de tarjeta</h2>
+        </div>
+        <button id="closeCardModalBtn" type="button" class="text-white/75 hover:text-white hover:bg-white/10 rounded-lg p-1.5 transition" aria-label="Cerrar modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo Modal -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Título editable -->
+        <div>
+          <label for="modalTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Título de la tarea</label>
+          <textarea id="modalTitleInput" rows="2"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 resize-none"></textarea>
+        </div>
+
+        <!-- Estado (Columna) y Rol responsable -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="modalColumnSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Columna / Estado</label>
+            <select id="modalColumnSelect"
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-base sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <!-- Opciones desde JS -->
+            </select>
+          </div>
+          <div>
+            <label for="modalRoleInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Rol responsable</label>
+            <input id="modalRoleInput" type="text"
+                   class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-base sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                   placeholder="Ej: DS + PM" />
+          </div>
+        </div>
+
+        <!-- Selector interactivo de etiquetas -->
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Etiquetas (Fase WBS / Riesgo)</span>
+          <div id="modalTagSelector" class="flex flex-wrap gap-2">
+            <!-- Botones de etiquetas generados desde JS -->
+          </div>
+        </div>
+
+        <!-- Descripción técnica -->
+        <div>
+          <label for="modalDescInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Descripción técnica y métricas</label>
+          <textarea id="modalDescInput" rows="4"
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-base sm:text-sm text-slate-700 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+
+        <!-- Checklist interactivo -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              Checklist de verificación
+            </span>
+            <span id="checklistProgressLabel" class="text-xs font-semibold tabular-nums text-teal-800">0%</span>
+          </div>
+
+          <!-- Barra de progreso -->
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
+            <div id="checklistProgressBar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <!-- Lista de ítems -->
+          <ul id="modalChecklistItems" class="space-y-2 mb-3"></ul>
+
+          <!-- Agregar ítem al checklist -->
+          <div class="flex gap-2">
+            <input id="newChecklistItemInput" type="text" placeholder="Agregar nuevo ítem al checklist…"
+                   class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <button id="addChecklistItemBtn" type="button"
+                    class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition shrink-0">
+              + Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie del Modal -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="deleteCardBtn" type="button"
+                class="px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 transition">
+          Eliminar tarjeta
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="cancelCardModalBtn" type="button"
+                  class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition">
+            Cancelar
+          </button>
+          <button id="saveCardModalBtn" type="button"
+                  class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#0f3d47] hover:bg-[#164e5b] text-white shadow-sm transition">
+            Guardar cambios
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL PARA CREAR NUEVA TARJETA                                         -->
+  <!-- ====================================================================== -->
+  <div id="newCardModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="newCardHeading">
+    <form id="newCardForm" class="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-r from-[#0f3d47] to-[#164e5b] text-white px-5 py-3.5 flex items-center justify-between">
+        <h2 id="newCardHeading" class="text-sm font-semibold uppercase tracking-wider text-teal-100">Crear nueva tarjeta</h2>
+        <button id="closeNewCardModalBtn" type="button" class="text-white/75 hover:text-white rounded-lg p-1 transition" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div>
+          <label for="newCardTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Título *</label>
+          <input id="newCardTitle" type="text" required placeholder="Ej: [WBS 1.6] Validación final con Compliance"
+                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newCardColumn" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Columna</label>
+            <select id="newCardColumn" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"></select>
+          </div>
+          <div>
+            <label for="newCardRole" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Rol responsable</label>
+            <input id="newCardRole" type="text" placeholder="Ej: DS + PM" value="Equipo completo"
+                   class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Etiquetas</span>
+          <div id="newCardTagSelector" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label for="newCardDesc" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Descripción técnica</label>
+          <textarea id="newCardDesc" rows="3" placeholder="Detalles, métricas o entregables asociados…"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="cancelNewCardBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition">Cancelar</button>
+        <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition">Agregar al tablero</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO (REEMPLAZA confirm())              -->
+  <!-- ====================================================================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[60] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-5 border border-slate-200">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900 mb-1.5">Confirmar acción</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Cancelar</button>
+        <button id="confirmAcceptBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- LÓGICA DE APLICACIÓN (JAVASCRIPT VANILLA + LOCALSTORAGE + DRAG & DROP) -->
+  <!-- ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Clave de almacenamiento persistente en navegador
+      const STORAGE_KEY = 'kanban_mvp_costos_medicos_scy1102_v2';
+
+      // Definición exacta de etiquetas y colores según especificación
+      const TAG_DEFINITIONS = {
+        'F5 Evaluación': { bg: 'bg-[#eab308]', text: 'text-[#1e293b]' },
+        'F6 Despliegue': { bg: 'bg-[#7c3aed]', text: 'text-white' },
+        '1.1 Gestión': { bg: 'bg-[#64748b]', text: 'text-white' },
+        'F4 Modelado': { bg: 'bg-[#2e7d32]', text: 'text-white' },
+        'Desviación / Riesgo': { bg: 'bg-[#dc2626]', text: 'text-white' },
+        'F1-F2 Negocio/Datos': { bg: 'bg-[#1d4ed8]', text: 'text-white' },
+        'F3 Preparación': { bg: 'bg-[#0e7490]', text: 'text-white' },
+      };
+
+      // Orden de filtros en la sub-barra
+      const FILTER_ORDER = [
+        'Todas',
+        '1.1 Gestión',
+        'F1-F2 Negocio/Datos',
+        'F3 Preparación',
+        'F4 Modelado',
+        'F5 Evaluación',
+        'F6 Despliegue',
+        'Desviación / Riesgo',
+      ];
+
+      // Columnas del tablero
+      const COLUMNS = [
+        { id: 'backlog', title: 'Backlog (F5–F6)' },
+        { id: 'en-curso', title: 'En Curso (Control S14)' },
+        { id: 'revision', title: 'En Revisión' },
+        { id: 'hecho', title: 'Hecho (F1–F4)', compact: true },
+      ];
+
+      // Estado inicial exacto con las 16 tarjetas del proyecto al corte Semana 14
+      const DEFAULT_CARDS = [
+        // --- COLUMNA 1: Backlog (F5–F6) ---
+        {
+          id: 'card-1',
+          columnId: 'backlog',
+          tags: ['F5 Evaluación'],
+          title: '[WBS 1.6] Evaluar métricas finales vs. criterios de negocio',
+          role: 'DS + Analista',
+          description: 'Contraste formal de R² (0,9008), MAE (USD 2.452,15), Silhouette (0,6653) y tasa de anomalías (4,56%) frente a RF1-RF5 y RNF1.',
+          checklist: [
+            { text: 'Revisión tabla comparativa de modelos (RF1-RF3)', done: false },
+            { text: 'Validación umbrales de negocio con Analista Financiero', done: false },
+          ],
+        },
+        {
+          id: 'card-2',
+          columnId: 'backlog',
+          tags: ['F5 Evaluación'],
+          title: '[WBS 1.6] Auditoría de equidad y revisión ética Ley 21.719',
+          role: 'DS + PM',
+          description: 'Análisis de disparate impact por sexo y región geográfica; validación con Compliance de seudonimización SHA-256 y flujo de revisión humana (RF5).',
+          checklist: [
+            { text: 'Cálculo de métricas de equidad por sexo y región', done: false },
+            { text: 'Validación de seudonimización SHA-256 y consentimiento con Compliance', done: false },
+            { text: 'Confirmar 100% revisión humana en alertas (RF5)', done: false },
+          ],
+        },
+        {
+          id: 'card-3',
+          columnId: 'backlog',
+          tags: ['F5 Evaluación'],
+          title: '[WBS 1.6] Sesión Go / No-Go con Sponsor (Hito M5 - S18)',
+          role: 'PM + Sponsor',
+          description: 'Compuerta formal de decisión en Semana 18 para aprobar avance a despliegue y ratificar ajuste de criterio RMSE (fallback RP6).',
+          checklist: [
+            { text: 'Agendar comité con Sponsor (mitigación riesgo RP3)', done: false },
+            { text: 'Presentar evidencia de fallback RP6 y aprobación de umbral', done: false },
+          ],
+        },
+        {
+          id: 'card-4',
+          columnId: 'backlog',
+          tags: ['F6 Despliegue'],
+          title: '[WBS 1.7] Redacción de informe ejecutivo y recomendaciones (E5)',
+          role: 'Analista',
+          description: 'Traducción de los 4 perfiles preventivos (Riesgo Crítico USD 41.558 a Riesgo Bajo USD 7.977) e importancia de smoker_x_bmi a lenguaje de negocio (RNF3 / mitigación RP9).',
+          checklist: [
+            { text: 'Redactar fichas de los 4 segmentos preventivos', done: false },
+            { text: 'Incluir recomendaciones presupuestarias y planes de intervención', done: false },
+          ],
+        },
+        {
+          id: 'card-5',
+          columnId: 'backlog',
+          tags: ['F6 Despliegue'],
+          title: '[WBS 1.7] Handover, documentación final y cierre (Hito M6 - S24)',
+          role: 'Equipo completo',
+          description: 'Entrega final de documentación, repositorio reproducible (E6), scoring batch y cierre formal del proyecto MVP en Semana 24.',
+          checklist: [
+            { text: 'Entrega de repositorio reproducible (E6) y diccionario final', done: false },
+            { text: 'Transferencia operativa de scoring_batch_mvp.csv y acta de cierre', done: false },
+          ],
+        },
+
+        // --- COLUMNA 2: En Curso (Control S14) ---
+        {
+          id: 'card-6',
+          columnId: 'en-curso',
+          tags: ['1.1 Gestión'],
+          title: '[WBS 1.1] Control quincenal #7 y actualización matriz de riesgos (RP1-RP10)',
+          role: 'PM',
+          description: 'Seguimiento al corte Semana 14 (58,3% real = 58,3% planificado, 0 pp de brecha; ~79 UF devengadas de 136 UF). RP1 contenido (alcance congelado), RP6 con fallback EV2 hacia comité M5; foco preventivo en RP3 (sponsor) y RP9 (adopción). Sensibilidad: +1 semana en F5 → +5,5 UF (+4%), bajo umbral RP4 (10%).',
+          checklist: [
+            { text: 'Actualizar tablero Kanban y tabla Planificado vs. Ejecutado (S14)', done: true },
+            { text: 'Registrar contención de RP1 y fallback EV2 de RP6', done: true },
+            { text: 'Emitir acta de estado con foco en RP3 y RP9 para F5', done: false },
+          ],
+        },
+        {
+          id: 'card-7',
+          columnId: 'en-curso',
+          tags: ['F4 Modelado'],
+          title: '[WBS 1.5] Consolidación repositorio GitHub y pipeline reproducible',
+          role: 'DE + DS',
+          description: 'Publicación de notebooks, datasets procesados y gráficos en https://github.com/BenjaminIgnacioFigueroa/mvp-costos-medicos-salud con RANDOM_STATE = 42.',
+          checklist: [
+            { text: 'Subir notebooks parametrizados (F3 y F4) con RANDOM_STATE = 42', done: true },
+            { text: 'Cargar dataset_v1_anonimizado.csv y diccionario_datos.csv', done: true },
+            { text: 'Publicar tablas de métricas y visualizaciones PNG', done: true },
+            { text: 'Verificación final de ejecución limpia en Google Colab', done: false },
+          ],
+        },
+
+        // --- COLUMNA 3: En Revisión / Desviaciones Activas ---
+        {
+          id: 'card-8',
+          columnId: 'revision',
+          tags: ['Desviación / Riesgo', 'F4 Modelado'],
+          title: '[RP6 - Desviación] Propuesta de ajuste umbral RMSE (USD 4.269,96 vs. meta USD 2.654) para comité M5',
+          role: 'DS + PM',
+          description: 'Desviación D1 — Gradient Boosting Tuned alcanza R² = 0,9008 y MAE = USD 2.452,15 (USD 2.141,52 en Target Log), pero casos no fumadores con costos extremos (USD 15.000–35.000) sin variables clínicas impiden bajar RMSE de USD 2.654. Acción correctiva: iteración F4→F3 ejecutada, timebox S14 respetado y activación de fallback EV2 (proponer criterio R² > 0,85 y MAE < USD 2.500 en M5).',
+          checklist: [
+            { text: 'Ejecutar iteración F4→F3 (smoker_x_bmi + GridSearchCV)', done: true },
+            { text: 'Documentar límite estructural del dataset sin historial clínico', done: true },
+            { text: 'Presentar propuesta de recalibración (R² > 0,85 y MAE < USD 2.500) en comité M5', done: false },
+          ],
+        },
+
+        // --- COLUMNA 4: Hecho (F1–F4) ---
+        {
+          id: 'card-9',
+          columnId: 'hecho',
+          tags: ['F1-F2 Negocio/Datos'],
+          title: '[WBS 1.2] Entrevistas, RF/RNF (MoSCoW) y criterios de éxito (E1 - M1)',
+          role: 'PM + Analista',
+          description: 'Levantamiento con stakeholders, definición de 11 requerimientos priorizados MoSCoW (5 RF + 6 RNF), declaración de alcance MVP batch y aprobación del Hito M1 en Semana 2.',
+          checklist: [
+            { text: 'Documentar 5 RF y 6 RNF trazables a ON1-ON3', done: true },
+            { text: 'Aprobación formal de alcance y criterios de éxito (M1)', done: true },
+          ],
+        },
+        {
+          id: 'card-10',
+          columnId: 'hecho',
+          tags: ['F1-F2 Negocio/Datos'],
+          title: '[WBS 1.3] EDA, perfilado, sesgos y 139 outliers IQR (E2 - M2)',
+          role: 'DS + DE',
+          description: 'Análisis exploratorio completo de insurance.csv, detección de asimetría en charges, análisis ético/sesgos y línea base de 139 outliers IQR (> USD 34.524,78). Hito M2 cerrado en Semana 4.',
+          checklist: [
+            { text: 'Perfilado estadístico y análisis de calidad de datos', done: true },
+            { text: 'Identificación de sesgos y 139 outliers IQR (E2)', done: true },
+          ],
+        },
+        {
+          id: 'card-11',
+          columnId: 'hecho',
+          tags: ['F3 Preparación'],
+          title: '[WBS 1.4] Limpieza, deduplicación (1.337 reg.) y validación RNF5',
+          role: 'DE + DS',
+          description: '1.338 originales → 1 duplicado eliminado → 1.337 registros limpios, 0 nulos, 100% en dominio 18–64 años EE.UU.',
+          checklist: [
+            { text: 'Deduplicación exacta (1.338 → 1.337 registros)', done: true },
+            { text: 'Aserciones automáticas de dominio RNF5 (18–64 años y 4 regiones)', done: true },
+          ],
+        },
+        {
+          id: 'card-12',
+          columnId: 'hecho',
+          tags: ['F3 Preparación'],
+          title: '[WBS 1.4] Transformación log1p, encoding y SHA-256 Ley 21.719 (E3 - M3)',
+          role: 'DE + DS',
+          description: 'Skewness reducido de 1,5154 a -0,0896; id_afiliado_hash SHA-256 y diccionario_datos.csv (17 columnas). Desfase +1 sem absorbido en F4.',
+          checklist: [
+            { text: 'Seudonimización SHA-256 y clasificación de datos sensibles (RNF2)', done: true },
+            { text: 'Exportación Dataset v1.0 (17 cols) y diccionario_datos.csv', done: true },
+          ],
+        },
+        {
+          id: 'card-13',
+          columnId: 'hecho',
+          tags: ['F4 Modelado'],
+          title: '[WBS 1.5] Regresión: Baseline, RF y GB Tuned + Iteración F4→F3 (RF1)',
+          role: 'DS',
+          description: 'Baseline Lineal RMSE 5.956,34 → GB Tuned RMSE 4.269,96, MAE 2.452,15, R² 0,9008 (0,196 s). smoker_x_bmi aporta >75% de importancia.',
+          checklist: [
+            { text: 'Comparativa Baseline, Random Forest y Gradient Boosting', done: true },
+            { text: 'Tuning GridSearchCV (5 folds) e importancia de variables (RNF3)', done: true },
+          ],
+        },
+        {
+          id: 'card-14',
+          columnId: 'hecho',
+          tags: ['F4 Modelado'],
+          title: '[WBS 1.5] Clustering K-Means (k=4, Silhouette 0,6653) y perfiles (RF2)',
+          role: 'DS',
+          description: 'Corrección D2: Silhouette subió de 0,3660 a 0,6653 usando smoker_bin, obese_bin y charges_log. 4 perfiles: Riesgo Crítico (USD 41.558), Alto (USD 21.363), Moderado (USD 8.856) y Bajo (USD 7.977).',
+          checklist: [
+            { text: 'Corrección D2: redefinir features de riesgo preventivo', done: true },
+            { text: 'Validar k=4 (Silhouette 0,6653 > 0,40) y perfilar segmentos', done: true },
+          ],
+        },
+        {
+          id: 'card-15',
+          columnId: 'hecho',
+          tags: ['F4 Modelado'],
+          title: '[WBS 1.5] Anomalías Isolation Forest (4,56%) + revisión humana (RF3/RF5)',
+          role: 'DS',
+          description: '61 alertas (4,56% < 5%), 39 coincidencias con los 139 outliers IQR; 100% marcadas como PENDIENTE_REVISION.',
+          checklist: [
+            { text: 'Calibrar Isolation Forest (contamination=0,045 → 61 alertas)', done: true },
+            { text: 'Etiquetar 100% anomalías como PENDIENTE_REVISION (RF5)', done: true },
+          ],
+        },
+        {
+          id: 'card-16',
+          columnId: 'hecho',
+          tags: ['F4 Modelado'],
+          title: '[WBS 1.5] Exportación prototipo scoring_batch_mvp.csv (E4 - M4)',
+          role: 'DE + DS',
+          description: 'Entregable funcional batch consolidado con predicciones en USD reales, segmento preventivo y flag de revisión humana.',
+          checklist: [
+            { text: 'Validar predicciones en escala USD real (clon independiente)', done: true },
+            { text: 'Exportar outputs/scoring_batch_mvp.csv (Hito M4)', done: true },
+          ],
+        },
+      ];
+
+      // Estado reactivo de la aplicación
+      let cards = loadCards();
+      let activeFilter = 'Todas';
+      let searchQuery = '';
+      let isCaptureMode = false;
+      let draggedCardId = null;
+
+      // Estado temporal del modal de edición
+      let editingCardId = null;
+      let editingDraftTags = [];
+      let editingDraftChecklist = [];
+
+      // Estado temporal del modal de creación
+      let newCardDraftTags = ['F5 Evaluación'];
+
+      // Callback del modal de confirmación
+      let pendingConfirmAction = null;
+
+      // Referencias DOM
+      const boardGrid = document.getElementById('boardGrid');
+      const filterBar = document.getElementById('filterBar');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const controlSubbar = document.getElementById('controlSubbar');
+      const captureModeBtn = document.getElementById('captureModeBtn');
+      const exitCaptureFloatingBtn = document.getElementById('exitCaptureFloatingBtn');
+      const openNewCardBtn = document.getElementById('openNewCardBtn');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // Referencias Modal Edición
+      const cardModal = document.getElementById('cardModal');
+      const modalTitleInput = document.getElementById('modalTitleInput');
+      const modalColumnSelect = document.getElementById('modalColumnSelect');
+      const modalRoleInput = document.getElementById('modalRoleInput');
+      const modalTagSelector = document.getElementById('modalTagSelector');
+      const modalDescInput = document.getElementById('modalDescInput');
+      const modalChecklistItems = document.getElementById('modalChecklistItems');
+      const checklistProgressBar = document.getElementById('checklistProgressBar');
+      const checklistProgressLabel = document.getElementById('checklistProgressLabel');
+      const newChecklistItemInput = document.getElementById('newChecklistItemInput');
+      const addChecklistItemBtn = document.getElementById('addChecklistItemBtn');
+      const saveCardModalBtn = document.getElementById('saveCardModalBtn');
+      const deleteCardBtn = document.getElementById('deleteCardBtn');
+      const closeCardModalBtn = document.getElementById('closeCardModalBtn');
+      const cancelCardModalBtn = document.getElementById('cancelCardModalBtn');
+
+      // Referencias Modal Nueva Tarjeta
+      const newCardModal = document.getElementById('newCardModal');
+      const newCardForm = document.getElementById('newCardForm');
+      const newCardTitle = document.getElementById('newCardTitle');
+      const newCardColumn = document.getElementById('newCardColumn');
+      const newCardRole = document.getElementById('newCardRole');
+      const newCardTagSelector = document.getElementById('newCardTagSelector');
+      const newCardDesc = document.getElementById('newCardDesc');
+      const closeNewCardModalBtn = document.getElementById('closeNewCardModalBtn');
+      const cancelNewCardBtn = document.getElementById('cancelNewCardBtn');
+
+      // Referencias Modal Confirmación
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmTitle = document.getElementById('confirmTitle');
+      const confirmMessage = document.getElementById('confirmMessage');
+      const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+      const confirmAcceptBtn = document.getElementById('confirmAcceptBtn');
+
+      // ======================================================================
+      // UTILIDADES DE PERSISTENCIA Y SEGURIDAD
+      // ======================================================================
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadCards() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.warn('No se pudo leer localStorage; se cargan datos iniciales.', err);
+        }
+        return deepClone(DEFAULT_CARDS);
+      }
+
+      function saveCards() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+        } catch (err) {
+          console.warn('No se pudo guardar en localStorage.', err);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-medium shadow-xl border border-white/15 transition-all duration-300 opacity-0 translate-y-2';
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', 'translate-y-2');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 2600);
+      }
+
+      // ======================================================================
+      // RENDERIZADO DE FILTROS Y COLUMNAS DEL TABLERO
+      // ======================================================================
+
+      function renderFilterBar() {
+        filterBar.innerHTML = FILTER_ORDER.map((tag) => {
+          const isActive = activeFilter === tag;
+          const def = TAG_DEFINITIONS[tag];
+
+          if (tag === 'Todas') {
+            return `
+              <button type="button" data-filter="${escapeHtml(tag)}"
+                class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold transition border ${
+                  isActive
+                    ? 'bg-white text-[#0f3d47] border-white shadow-sm'
+                    : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'
+                }">
+                Todas (<span class="tabular-nums">${cards.length}</span>)
+              </button>
+            `;
+          }
+
+          const count = cards.filter((c) => c.tags.includes(tag)).length;
+          return `
+            <button type="button" data-filter="${escapeHtml(tag)}"
+              class="filter-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition border ${
+                isActive
+                  ? `${def.bg} ${def.text} border-white ring-2 ring-white/70 shadow-sm`
+                  : 'bg-white/10 text-white/90 border-white/15 hover:bg-white/20'
+              }">
+              <span class="w-2 h-2 rounded-full ${def.bg} ${isActive ? 'ring-1 ring-black/20' : ''}"></span>
+              <span>${escapeHtml(tag)}</span>
+              <span class="opacity-75 tabular-nums">(${count})</span>
+            </button>
+          `;
+        }).join('');
+
+        // Asignar eventos de clic a los filtros
+        filterBar.querySelectorAll('.filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.getAttribute('data-filter');
+            renderFilterBar();
+            renderBoard();
+          });
+        });
+      }
+
+      function cardMatchesFilters(card) {
+        const matchesTag = activeFilter === 'Todas' || card.tags.includes(activeFilter);
+        if (!matchesTag) return false;
+
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.trim().toLowerCase();
+        return (
+          card.title.toLowerCase().includes(q) ||
+          card.role.toLowerCase().includes(q) ||
+          card.description.toLowerCase().includes(q) ||
+          card.tags.some((t) => t.toLowerCase().includes(q))
+        );
+      }
+
+      function buildTagPillHtml(tagName, compact) {
+        const def = TAG_DEFINITIONS[tagName] || { bg: 'bg-slate-600', text: 'text-white' };
+        const sizeClass = compact ? 'px-2.5 py-[2px]' : 'px-2.5 py-[3px]';
+        return `<span class="inline-flex items-center rounded-full font-semibold leading-tight text-xs ${sizeClass} ${def.bg} ${def.text}">${escapeHtml(tagName)}</span>`;
+      }
+
+      function renderBoard() {
+        boardGrid.innerHTML = COLUMNS.map((col) => {
+          const allColCards = cards.filter((c) => c.columnId === col.id);
+          const visibleColCards = allColCards.filter(cardMatchesFilters);
+          const isCompact = Boolean(col.compact);
+
+          const cardsHtml = visibleColCards.map((card) => {
+            const tagsHtml = card.tags.map((t) => buildTagPillHtml(t, isCompact)).join('');
+
+            // Indicador sutil de checklist (visible solo en modo interactivo normal, oculto en Modo Captura)
+            const totalChecks = Array.isArray(card.checklist) ? card.checklist.length : 0;
+            const doneChecks = totalChecks > 0 ? card.checklist.filter((i) => i.done).length : 0;
+            const showChecklistBadge = !isCaptureMode && totalChecks > 0 && !isCompact;
+
+            // En columna Hecho (compacta), replicamos la estética fiel del tablero ocultando el badge de rol en vista frontal (siempre visible en el modal)
+            const showRoleBadge = !isCompact && card.role && card.role.trim() !== '';
+
+            return `
+              <article
+                draggable="true"
+                data-card-id="${escapeHtml(card.id)}"
+                class="kanban-card group bg-white rounded-lg shadow-[0_2px_6px_rgba(15,23,42,0.18)] hover:shadow-[0_6px_14px_rgba(15,23,42,0.26)] border border-slate-200/80 hover:border-teal-500/50 cursor-pointer select-none transition-all duration-150 ${
+                  isCompact ? 'px-3 py-2' : 'px-3 py-2.5'
+                }"
+              >
+                <!-- Etiquetas tipo píldora -->
+                <div class="flex flex-wrap items-center gap-1.5 ${isCompact ? 'mb-1' : 'mb-1.5'}">
+                  ${tagsHtml}
+                </div>
+
+                <!-- Título de la tarjeta -->
+                <h3 class="${
+                  isCompact ? 'text-[13px] leading-[1.4]' : 'text-sm leading-[1.45]'
+                } text-pretty font-semibold text-slate-900 group-hover:text-[#0f3d47] transition-colors">
+                  ${escapeHtml(card.title)}
+                </h3>
+
+                <!-- Pie de tarjeta: Rol responsable + progreso checklist discreto -->
+                ${
+                  showRoleBadge || showChecklistBadge
+                    ? `<div class="mt-2 flex items-center justify-between gap-2">
+                        ${
+                          showRoleBadge
+                            ? `<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-200/85 text-slate-700 text-xs font-medium">${escapeHtml(card.role)}</span>`
+                            : '<span></span>'
+                        }
+                        ${
+                          showChecklistBadge
+                            ? `<span class="inline-flex items-center gap-1 text-xs font-semibold tabular-nums px-1.5 py-0.5 rounded ${
+                                doneChecks === totalChecks
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-slate-100 text-slate-600'
+                              }" title="Progreso del checklist">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                ${doneChecks}/${totalChecks}
+                              </span>`
+                            : ''
+                        }
+                      </div>`
+                    : ''
+                }
+              </article>
+            `;
+          }).join('');
+
+          const emptyPlaceholder =
+            visibleColCards.length === 0
+              ? `<div class="rounded-lg border border-dashed border-white/40 bg-black/15 py-6 px-3 text-center text-xs text-white/90">
+                   ${allColCards.length === 0 ? 'Arrastra tarjetas aquí' : 'Sin coincidencias con el filtro actual'}
+                 </div>`
+              : '';
+
+          return `
+            <section
+              data-column-id="${escapeHtml(col.id)}"
+              class="kanban-column flex flex-col rounded-xl bg-[#6b8089]/75 backdrop-blur-xs border border-white/15 shadow-lg overflow-hidden transition-all duration-150"
+            >
+              <!-- Encabezado de columna -->
+              <header class="px-3.5 py-2.5 flex items-center justify-center relative border-b border-white/15 bg-black/10">
+                <h2 class="text-[15px] font-bold text-white text-center pr-6 sm:pr-0">
+                  ${escapeHtml(col.title)}
+                </h2>
+                <span class="absolute right-2.5 inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-black/20 text-white/90 text-xs font-semibold tabular-nums"
+                      title="${allColCards.length} tarjeta(s) en esta columna">
+                  ${visibleColCards.length}
+                </span>
+              </header>
+
+              <!-- Lista de tarjetas (zona Drop) -->
+              <div
+                data-dropzone="${escapeHtml(col.id)}"
+                class="dropzone flex-1 p-2.5 ${isCompact ? 'space-y-1.5' : 'space-y-2.5'} min-h-[140px] transition-colors duration-150"
+              >
+                ${cardsHtml}
+                ${emptyPlaceholder}
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        bindBoardEvents();
+      }
+
+      // ======================================================================
+      // DRAG & DROP NATIVO + CLIC EN TARJETAS
+      // ======================================================================
+
+      function bindBoardEvents() {
+        // Eventos por tarjeta
+        boardGrid.querySelectorAll('.kanban-card').forEach((cardEl) => {
+          const cardId = cardEl.getAttribute('data-card-id');
+
+          cardEl.addEventListener('click', () => {
+            openCardDetailModal(cardId);
+          });
+
+          cardEl.addEventListener('dragstart', (e) => {
+            draggedCardId = cardId;
+            cardEl.classList.add('opacity-45', 'scale-[0.98]');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', cardId);
+          });
+
+          cardEl.addEventListener('dragend', () => {
+            draggedCardId = null;
+            cardEl.classList.remove('opacity-45', 'scale-[0.98]');
+            clearDropHighlights();
+          });
+        });
+
+        // Eventos por columna / zona de soltado
+        boardGrid.querySelectorAll('.kanban-column').forEach((colEl) => {
+          const colId = colEl.getAttribute('data-column-id');
+          const dropzone = colEl.querySelector('.dropzone');
+
+          colEl.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            colEl.classList.add('ring-2', 'ring-teal-300', 'bg-[#7b939d]/85');
+            dropzone.classList.add('bg-white/10');
+          });
+
+          colEl.addEventListener('dragleave', (e) => {
+            if (!colEl.contains(e.relatedTarget)) {
+              colEl.classList.remove('ring-2', 'ring-teal-300', 'bg-[#7b939d]/85');
+              dropzone.classList.remove('bg-white/10');
+            }
+          });
+
+          colEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            clearDropHighlights();
+            const movedId = draggedCardId || e.dataTransfer.getData('text/plain');
+            if (!movedId) return;
+
+            moveCardToColumn(movedId, colId, e.clientY, dropzone);
+          });
+        });
+      }
+
+      function clearDropHighlights() {
+        boardGrid.querySelectorAll('.kanban-column').forEach((colEl) => {
+          colEl.classList.remove('ring-2', 'ring-teal-300', 'bg-[#7b939d]/85');
+          const dz = colEl.querySelector('.dropzone');
+          if (dz) dz.classList.remove('bg-white/10');
+        });
+      }
+
+      function moveCardToColumn(cardId, targetColId, clientY, dropzoneEl) {
+        const card = cards.find((c) => c.id === cardId);
+        if (!card) return;
+
+        // Posición de inserción según la mitad vertical de cada tarjeta visible
+        const siblingEls = Array.from(dropzoneEl.querySelectorAll('.kanban-card'))
+          .filter((el) => el.getAttribute('data-card-id') !== cardId);
+        let insertIdx = siblingEls.length;
+        for (let i = 0; i < siblingEls.length; i++) {
+          const rect = siblingEls[i].getBoundingClientRect();
+          if (clientY < rect.top + rect.height / 2) {
+            insertIdx = i;
+            break;
+          }
+        }
+
+        // Reordenar en el arreglo: quitar la tarjeta y reinsertarla en la posición destino
+        cards.splice(cards.indexOf(card), 1);
+        const colCards = cards.filter((c) => c.columnId === targetColId);
+        card.columnId = targetColId;
+
+        if (insertIdx >= colCards.length) {
+          const lastInCol = colCards[colCards.length - 1];
+          const pos = lastInCol ? cards.indexOf(lastInCol) + 1 : cards.length;
+          cards.splice(pos, 0, card);
+        } else {
+          const beforeCard = colCards[insertIdx];
+          cards.splice(cards.indexOf(beforeCard), 0, card);
+        }
+
+        saveCards();
+        renderFilterBar();
+        renderBoard();
+      }
+
+      // ======================================================================
+      // MODAL DE CONFIRMACIÓN PERSONALIZADO
+      // ======================================================================
+
+      function showConfirm(title, message, onAccept) {
+        confirmTitle.textContent = title;
+        confirmMessage.textContent = message;
+        pendingConfirmAction = onAccept;
+        confirmModal.classList.remove('hidden');
+      }
+
+      function hideConfirm() {
+        confirmModal.classList.add('hidden');
+        pendingConfirmAction = null;
+      }
+
+      confirmCancelBtn.addEventListener('click', hideConfirm);
+      confirmModal.addEventListener('click', (e) => {
+        if (e.target === confirmModal) hideConfirm();
+      });
+      confirmAcceptBtn.addEventListener('click', () => {
+        const action = pendingConfirmAction;
+        hideConfirm();
+        if (typeof action === 'function') action();
+      });
+
+      // ======================================================================
+      // MODAL DE DETALLE / EDICIÓN DE TARJETA
+      // ======================================================================
+
+      function openCardDetailModal(cardId) {
+        const card = cards.find((c) => c.id === cardId);
+        if (!card) return;
+
+        editingCardId = cardId;
+        editingDraftTags = [...card.tags];
+        editingDraftChecklist = deepClone(Array.isArray(card.checklist) ? card.checklist : []);
+
+        modalTitleInput.value = card.title;
+        modalColumnSelect.value = card.columnId;
+        modalRoleInput.value = card.role || '';
+        modalDescInput.value = card.description || '';
+        newChecklistItemInput.value = '';
+
+        renderModalTagSelector();
+        renderModalChecklist();
+
+        cardModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeCardDetailModal() {
+        cardModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        editingCardId = null;
+        editingDraftTags = [];
+        editingDraftChecklist = [];
+      }
+
+      function renderModalTagSelector() {
+        modalTagSelector.innerHTML = Object.keys(TAG_DEFINITIONS).map((tag) => {
+          const def = TAG_DEFINITIONS[tag];
+          const isSelected = editingDraftTags.includes(tag);
+          return `
+            <button type="button" data-tag="${escapeHtml(tag)}"
+              class="tag-toggle px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+                isSelected
+                  ? `${def.bg} ${def.text} border-transparent ring-2 ring-offset-1 ring-teal-600`
+                  : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+              }">
+              ${escapeHtml(tag)}
+            </button>
+          `;
+        }).join('');
+
+        modalTagSelector.querySelectorAll('.tag-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tag = btn.getAttribute('data-tag');
+            const idx = editingDraftTags.indexOf(tag);
+            if (idx >= 0) editingDraftTags.splice(idx, 1);
+            else editingDraftTags.push(tag);
+            renderModalTagSelector();
+          });
+        });
+      }
+
+      function renderModalChecklist() {
+        const total = editingDraftChecklist.length;
+        const done = editingDraftChecklist.filter((i) => i.done).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+        checklistProgressBar.style.width = pct + '%';
+        checklistProgressLabel.textContent = pct + '%';
+
+        if (total === 0) {
+          modalChecklistItems.innerHTML =
+            '<li class="text-xs text-slate-500 italic px-1">Sin ítems todavía. Agrega el primero abajo.</li>';
+          return;
+        }
+
+        modalChecklistItems.innerHTML = editingDraftChecklist.map((item, idx) => `
+          <li class="flex items-center gap-2 group">
+            <input type="checkbox" data-check-idx="${idx}" ${item.done ? 'checked' : ''}
+              class="check-toggle w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer shrink-0" />
+            <span class="flex-1 text-sm leading-snug ${item.done ? 'text-slate-400 line-through' : 'text-slate-700'}">${escapeHtml(item.text)}</span>
+            <button type="button" data-del-idx="${idx}"
+              class="check-del opacity-0 group-hover:opacity-100 text-slate-500 hover:text-red-600 text-base font-bold px-1 transition" title="Eliminar ítem">&times;</button>
+          </li>
+        `).join('');
+
+        modalChecklistItems.querySelectorAll('.check-toggle').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const idx = Number(cb.getAttribute('data-check-idx'));
+            editingDraftChecklist[idx].done = cb.checked;
+            renderModalChecklist();
+          });
+        });
+        modalChecklistItems.querySelectorAll('.check-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingDraftChecklist.splice(Number(btn.getAttribute('data-del-idx')), 1);
+            renderModalChecklist();
+          });
+        });
+      }
+
+      function addChecklistItem() {
+        const text = newChecklistItemInput.value.trim();
+        if (!text) {
+          newChecklistItemInput.focus();
+          return;
+        }
+        editingDraftChecklist.push({ text, done: false });
+        newChecklistItemInput.value = '';
+        newChecklistItemInput.focus();
+        renderModalChecklist();
+      }
+
+      addChecklistItemBtn.addEventListener('click', addChecklistItem);
+      newChecklistItemInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addChecklistItem();
+        }
+      });
+
+      saveCardModalBtn.addEventListener('click', () => {
+        const card = cards.find((c) => c.id === editingCardId);
+        if (!card) {
+          closeCardDetailModal();
+          return;
+        }
+
+        const title = modalTitleInput.value.trim();
+        if (!title) {
+          showToast('El título no puede estar vacío');
+          modalTitleInput.focus();
+          return;
+        }
+
+        card.title = title;
+        card.columnId = modalColumnSelect.value;
+        card.role = modalRoleInput.value.trim();
+        card.description = modalDescInput.value.trim();
+        card.tags = editingDraftTags.length > 0 ? [...editingDraftTags] : ['1.1 Gestión'];
+        card.checklist = deepClone(editingDraftChecklist);
+
+        saveCards();
+        renderFilterBar();
+        renderBoard();
+        closeCardDetailModal();
+        showToast('Tarjeta actualizada');
+      });
+
+      deleteCardBtn.addEventListener('click', () => {
+        showConfirm(
+          'Eliminar tarjeta',
+          '¿Eliminar esta tarjeta del tablero? Esta acción no se puede deshacer.',
+          () => {
+            const idx = cards.findIndex((c) => c.id === editingCardId);
+            if (idx >= 0) cards.splice(idx, 1);
+            saveCards();
+            renderFilterBar();
+            renderBoard();
+            closeCardDetailModal();
+            showToast('Tarjeta eliminada');
+          }
+        );
+      });
+
+      closeCardModalBtn.addEventListener('click', closeCardDetailModal);
+      cancelCardModalBtn.addEventListener('click', closeCardDetailModal);
+      cardModal.addEventListener('click', (e) => {
+        if (e.target === cardModal) closeCardDetailModal();
+      });
+
+      // ======================================================================
+      // MODAL DE NUEVA TARJETA
+      // ======================================================================
+
+      function openNewCardModal() {
+        newCardForm.reset();
+        newCardRole.value = 'Equipo completo';
+        newCardColumn.value = 'backlog';
+        newCardDraftTags = ['F5 Evaluación'];
+        renderNewCardTagSelector();
+        newCardModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        setTimeout(() => newCardTitle.focus(), 30);
+      }
+
+      function closeNewCardModal() {
+        newCardModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function renderNewCardTagSelector() {
+        newCardTagSelector.innerHTML = Object.keys(TAG_DEFINITIONS).map((tag) => {
+          const def = TAG_DEFINITIONS[tag];
+          const isSelected = newCardDraftTags.includes(tag);
+          return `
+            <button type="button" data-tag="${escapeHtml(tag)}"
+              class="tag-toggle px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+                isSelected
+                  ? `${def.bg} ${def.text} border-transparent ring-2 ring-offset-1 ring-teal-600`
+                  : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+              }">
+              ${escapeHtml(tag)}
+            </button>
+          `;
+        }).join('');
+
+        newCardTagSelector.querySelectorAll('.tag-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tag = btn.getAttribute('data-tag');
+            const idx = newCardDraftTags.indexOf(tag);
+            if (idx >= 0) newCardDraftTags.splice(idx, 1);
+            else newCardDraftTags.push(tag);
+            renderNewCardTagSelector();
+          });
+        });
+      }
+
+      openNewCardBtn.addEventListener('click', openNewCardModal);
+      closeNewCardModalBtn.addEventListener('click', closeNewCardModal);
+      cancelNewCardBtn.addEventListener('click', closeNewCardModal);
+      newCardModal.addEventListener('click', (e) => {
+        if (e.target === newCardModal) closeNewCardModal();
+      });
+
+      newCardForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = newCardTitle.value.trim();
+        if (!title) {
+          showToast('Ingresa un título para la tarjeta');
+          newCardTitle.focus();
+          return;
+        }
+
+        const colId = newCardColumn.value;
+        const newCard = {
+          id: 'card-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          columnId: colId,
+          tags: newCardDraftTags.length > 0 ? [...newCardDraftTags] : ['1.1 Gestión'],
+          title: title,
+          role: newCardRole.value.trim(),
+          description: newCardDesc.value.trim(),
+          checklist: [],
+        };
+
+        // Insertar al final de la columna destino para preservar el orden visual
+        const colCards = cards.filter((c) => c.columnId === colId);
+        const lastInCol = colCards[colCards.length - 1];
+        const pos = lastInCol ? cards.indexOf(lastInCol) + 1 : cards.length;
+        cards.splice(pos, 0, newCard);
+
+        saveCards();
+        renderFilterBar();
+        renderBoard();
+        closeNewCardModal();
+        showToast('Tarjeta agregada al tablero');
+      });
+
+      // ======================================================================
+      // BÚSQUEDA, MODO CAPTURA, RESTABLECER Y ATAJOS DE TECLADO
+      // ======================================================================
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderBoard();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        renderBoard();
+        searchInput.focus();
+      });
+
+      function setCaptureMode(on) {
+        isCaptureMode = on;
+        controlSubbar.classList.toggle('hidden', on);
+        exitCaptureFloatingBtn.classList.toggle('hidden', !on);
+        exitCaptureFloatingBtn.classList.toggle('inline-flex', on);
+        renderBoard();
+      }
+
+      captureModeBtn.addEventListener('click', () => setCaptureMode(true));
+      exitCaptureFloatingBtn.addEventListener('click', () => setCaptureMode(false));
+
+      // Atajo Esc: cierra modales primero, luego sale del Modo Captura
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!confirmModal.classList.contains('hidden')) {
+          hideConfirm();
+        } else if (!cardModal.classList.contains('hidden')) {
+          closeCardDetailModal();
+        } else if (!newCardModal.classList.contains('hidden')) {
+          closeNewCardModal();
+        } else if (isCaptureMode) {
+          setCaptureMode(false);
+        }
+      });
+
+      // ======================================================================
+      // INICIALIZACIÓN
+      // ======================================================================
+
+      function populateColumnSelects() {
+        const opts = COLUMNS.map(
+          (col) => `<option value="${escapeHtml(col.id)}">${escapeHtml(col.title)}</option>`
+        ).join('');
+        modalColumnSelect.innerHTML = opts;
+        newCardColumn.innerHTML = opts;
+      }
+
+      populateColumnSelects();
+      renderFilterBar();
+      renderBoard();
+    })();
+  </script>
+</body>
+</html>
