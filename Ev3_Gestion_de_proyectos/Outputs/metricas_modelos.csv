@@ -1,0 +1,6 @@
+Modelo,RMSE_USD,MAE_USD,R2,Cumple_R2_(>0.80),Cumple_RMSE_(<2654),Tiempo_seg
+1. Regresión Lineal (Baseline),5956.34,4177.05,0.8069,True,False,0.005
+2. Random Forest (Base),4318.11,2452.59,0.8985,True,False,1.106
+3. Gradient Boosting (Base),4277.42,2507.89,0.9004,True,False,0.419
+4. Gradient Boosting Tuned (Iteración F4->F3),4269.96,2452.15,0.9008,True,False,0.196
+5. Gradient Boosting Tuned (Target Log),4430.36,2141.52,0.8932,True,False,0.198

@@ -1,0 +1,16 @@
+variable,tipo,descripcion,clasificacion_privacidad
+id_afiliado_hash,string,Identificador seudonimizado SHA-256 (RNF2),No sensible (técnico)
+age,int,Edad del afiliado (18-64 años),Demográfico
+sex,string,Sexo registrado (female/male),Demográfico
+bmi,float,Índice de Masa Corporal (kg/m²),Sensible (Ley 21.719)
+children,int,Número de dependientes cubiertos,Demográfico
+smoker,string,Condición de fumador (yes/no),Sensible (Ley 21.719)
+region,string,Región geográfica en EE.UU.,Geográfico
+charges,float,Costo médico anual en USD (target),Financiero / Salud
+charges_log,float,Transformación log1p(charges) para normalizar sesgo,Derivada F3
+smoker_bin,int,"Encoding binario de smoker (1=yes, 0=no)",Derivada F3
+sex_bin,int,"Encoding binario de sex (1=male, 0=female)",Derivada F3
+obese_bin,int,"Indicador de obesidad IMC >= 30 (1=sí, 0=no)",Derivada F3
+smoker_x_bmi,float,Interacción tabaquismo x IMC,Derivada F3
+smoker_obese,int,Interacción fumador con obesidad,Derivada F3
+region_*,int,Variables dummy One-Hot Encoding de region,Derivada F3
